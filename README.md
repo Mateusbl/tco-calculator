@@ -8,7 +8,7 @@ Core domain and application logic complete, and exposed over HTTP. Given a vehic
 
 `POST /tco/calcular` — single endpoint, takes `brandCode`, `modelCode`, `yearCode`, `state`, `kmPerYear`, `pricePerLiter`, returns the full cost breakdown plus total.
 
-Domain, calculators, `FuelConsumptionService`, and the FIPE/Inmetro/IPVA/licensing/persistence adapters are unit-tested. The web controller and `BuildVehicleService` don't have tests yet.
+Domain, calculators, application services, and the FIPE/Inmetro/IPVA/licensing/persistence adapters are unit-tested. The web controller doesn't have tests yet.
 
 Not yet built: frontend.
  
