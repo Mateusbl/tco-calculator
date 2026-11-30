@@ -4,7 +4,11 @@ Only the agent writes this file.
 
 ## Current task
 
-(none)
+- ID: B2
+- Layer: application (unit-only)
+- Files to touch: `spring-app/src/test/java/com/mateus/tcocalculator/application/service/BuildVehicleServiceTest.java`, `README.md`, `agent/BACKLOG.md`, `agent/STATE.md`
+- Tests to write: unit tests for `BuildVehicleService` verifying FIPE details + fuel consumption lookup and assembly into `Vehicle` via `VehicleFactory`, plus failure propagation when FIPE or consumption lookup fails.
+- Production changes: none expected.
 
 ## Last stop
 
