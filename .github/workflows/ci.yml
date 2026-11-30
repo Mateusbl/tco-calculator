@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Set up JDK 25
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v6
+
+      - name: Run tco-gate
+        shell: bash
+        run: |
+          set -o pipefail
+          status=0
+          .agents/skills/tco-gate/scripts/gate.sh 2>&1 | tee gate.log || status=$?
+          if [ "$status" -ne 0 ]; then
+            summary="$(grep -E '(FAILED|GATE FAILED|Exception|Error|Caused by:|> Task)' gate.log | tail -n 30 | tr '\n' ' ' | cut -c1-1500)"
+            echo "::error title=tco-gate failed::${summary:-gate exited with code $status}"
+            exit "$status"
+          fi
+          summary="$(grep -E '(PASSED|GATE PASSED)' gate.log | tail -n 20 | tr '\n' ' ' | cut -c1-1500)"
+          echo "::notice title=tco-gate passed::${summary}"
